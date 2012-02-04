@@ -159,8 +159,9 @@ This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.
 ----
 
 ==== See Also
- * http://vuksan.com/blog/2011/02/20/json-representation-for-graphs-in-ganglia/
- * http://linux.die.net/man/1/rrdgraph_graph
+
+* http://vuksan.com/blog/2011/02/20/json-representation-for-graphs-in-ganglia/
+* http://linux.die.net/man/1/rrdgraph_graph
 
 === Graphite Integration
 
@@ -210,8 +211,7 @@ You can create or edit existing files. Name for a view needs to start with view_
 |items|An array of hashes, describing which metrics should be part of the view.
 |======================
 
-`items` member hashes should contain the following:
-.`items` values
+.`items` member hashes should contain the following values
 [options="header"]
 |======================
 |Key|Expected Value
