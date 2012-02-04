@@ -263,13 +263,13 @@ Mobile is a mobile optimized view for Ganglia. It is intended for any mobile bro
 
 Search allows you to find hosts and metrics quickly. It has multiple purposes ie.
 
-  * Find a particular metric - especially useful if a metric is rare e.g. outgoing_sms_queue
-  * Quickly find a host regardless of a cluster
+* Find a particular metric - especially useful if a metric is rare e.g. outgoing_sms_queue
+* Quickly find a host regardless of a cluster
 
 To use click on the Search Tab and start typing in the search field. Start typing a search term. Once you stop typing a list of results will appear. Results will contain
 
-  * First a list of matching hosts
-  * Second list of matching metrics. If the search term matches metric on multiple hosts all hosts will be shown.
+* First a list of matching hosts
+* Second list of matching metrics. If the search term matches metric on multiple hosts all hosts will be shown.
 
 Click on any of the links and a new window will open that will take you directly to the result. You can keep clicking on the results and for each result a new window will open.
 
@@ -287,8 +287,9 @@ For integration with Ganglia, you only need to install `whisper` and the graphit
 After Graphite has been installed, it needs to be patched to work with Ganglia.  Get the respective patch for the version of Graphite you have installed link:https://github.com/vvuksan/ganglia-misc/tree/master/graphite[here].
 
 If you are using version 0.9.8 of Graphite, you might also want to apply the following patches:
- * http://bazaar.launchpad.net/~graphite-dev/graphite/main/diff/373
- * http://bazaar.launchpad.net/~graphite-dev/graphite/main/revision/345.1.52/webapp/graphite/render/glyph.py
+
+* http://bazaar.launchpad.net/~graphite-dev/graphite/main/diff/373
+* http://bazaar.launchpad.net/~graphite-dev/graphite/main/revision/345.1.52/webapp/graphite/render/glyph.py
 
 To switch over to use Graphite for graph generation, you just need to add the following to `conf.php`:
 
