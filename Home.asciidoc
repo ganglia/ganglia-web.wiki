@@ -98,9 +98,8 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 |series|An array of hashes, describing which metrics should be part of the graph.
 |=====================
 
-`series` member hashes should contain the following:
 
-.`series` values
+.`series` member hashes should contain the following values
 [options="header"]
 |======================
 |Key|Expected Value
