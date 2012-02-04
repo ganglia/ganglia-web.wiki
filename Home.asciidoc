@@ -15,7 +15,7 @@ pecl install json
 `pecl` is part of `php-pear` package on RHEL/CentOS. Make sure you add extension.json to your PHP extensions ie.
 
 ----
-# cat /etc/php.d/json.ini 
+# cat /etc/php.d/json.ini
 extension=json.so
 ----
 
@@ -116,24 +116,20 @@ There are certain such as number of nodes (servers) in a cluster that will show 
 
 ----
 {
-  "metric": "cpu_num", 
-  "color": "00FF00", 
-  "label": "Nodes", 
-  "line_width": "2", 
-  "type": "line", 
-  "ds": "num", 
+  "metric": "cpu_num",
+  "color": "00FF00",
+  "label": "Nodes",
+  "line_width": "2",
+  "type": "line",
+  "ds": "num",
   "contexts": [ "cluster", "meta" ]
 }
 ----
 
-=== Graphite Integration
-
-If you are using the graphite integration features in GWeb2, you may add additional syntax to a JSON graph file to configure your graph for Graphite rendering.  See link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/apache_response_report.json[apache_response_report.json] for an example.
-
-=== Examples
+==== Examples
 The https://github.com/ganglia/ganglia-web/blob/master/graph.d/[graph.d] directory contains many examples.
 
-==== Network Report
+===== Network Report
 link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.json[network report.json] is a good basic example of a simple 2-line graph.
 
 ----
@@ -149,10 +145,9 @@ link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.j
 }
 ----
 
-![Network report graph](http:ffo.com)
-[[Image(network_report.png)]]
+image:network_report.png[Example network report]
 
-==== CPU Report 
+===== CPU Report
 This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.json[CPU report] is set up for use with Graphite.  Note that it would be possible to also define a `series` key here, and the report would work with `rrdtool` as well.
 ----
 {
@@ -163,36 +158,40 @@ This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.
 }
 ----
 
-=== See Also
+==== See Also
  * http://vuksan.com/blog/2011/02/20/json-representation-for-graphs-in-ganglia/
  * http://linux.die.net/man/1/rrdgraph_graph
 
-== Aggregate Graphs
+=== Graphite Integration
 
-Aggregate graphs allow you to overlay same metric 
+If you are using the graphite integration features in GWeb2, you may add additional syntax to a JSON graph file to configure your graph for Graphite rendering.  See link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/apache_response_report.json[apache_response_report.json] for an example.
+
+=== Aggregate Graphs
+
+Aggregate graphs allow you to overlay same metric
 
 [[Image(aggregate_stack.png)]]
 
 
-== Views 
+=== Views
 
 Views are arbitrary collection of metrics. They are useful if you want to have an easy overview of e.g. load on the webservers, DB servers, as well as number of SQL queries on host1.
 
 There are two ways to create/modify views. One is via the Web GUI and the other one programatically by defining views using JSON.
 
 
-== Web GUI
+==== Web GUI
 
 
-=== Create views
+===== Create views
 
 To create views click on the Views tab then Click Create View. Type your name then click Create. Next step is to add metrics to a view.
 
-=== Add metrics to a view
+===== Add metrics to a view
 
 Above or below each metric or composite graph is a plus sign. Click on it. A window will pop up. Select the view you want the metric to be added. Repeat the process for consecutive metrics.
 
-== JSON definition for views
+==== JSON definition for views
 
 Views are stored as JSON files in the conf_dir. Default for the conf_dir is in /var/lib/ganglia/conf. You can change that by specifying an alternate directory in conf.php ie.
 
@@ -224,7 +223,7 @@ You can create or edit existing files. Name for a view needs to start with view_
 
 If you add `aggregate_graph` item you need to specify a host_regex_hash that contains list of of regex elements. Please check the example for guidance on how to do it.
 
-=== Example
+==== Example
 
 ----
  {
@@ -233,7 +232,7 @@ If you add `aggregate_graph` item you need to specify a host_regex_hash that con
   { "hostname":"web01.domain.com","graph":"cpu_report"},
   { "hostname":"web02.domain.com","graph":"load_report"},
   { "aggregate_graph":"true",
-      "host_regex":[ 
+      "host_regex":[
         {"regex":"web[2-7]"},
         {"regex":"web50"}
       ],
@@ -241,28 +240,28 @@ If you add `aggregate_graph` item you need to specify a host_regex_hash that con
         {"regex":"load_one"}
       ],
       "graph_type":"stack",
-      "description":"Location Web Servers load"
+      "title":"Location Web Servers load"
   }
  ],
  "view_type":"standard"
  }
 ----
 
-== Automatic Rotation
+=== Automatic Rotation
 
 Automatic rotation is a feature aimed for people in data centers that need to continuously rotate metrics to help spot early signs of trouble. It is intended to work in conjunction with views. To activate it click on Automatic Rotation then select the view you want rotated. Metrics will be rotated until the browser window is closed. You can change the view while the view is rotated and changes will be reflected within one full rotation.
 
 Another powerful thing about automatic rotation is that if you have multiple monitors you can invoke different views to be rotated on different monitors.
 
-== Mobile
+=== Mobile
 
 Mobile is a mobile optimized view for Ganglia. It is intended for any mobile browsers supported by jQueryMobile toolkit. This covers most WebKit implementations ie. Android, iPhone iOS, HP webOS and Blackberry OS 6+. Interface intends to provide a better experience viewing Ganglia on your mobile phone by eliminating panning and zooming.
 
-== Search
+=== Search
 
 Search allows you to find hosts and metrics quickly. It has multiple purposes ie.
 
-  * Find a particular metric - especially useful if a metric is rare e.g. outgoing_sms_queue     
+  * Find a particular metric - especially useful if a metric is rare e.g. outgoing_sms_queue
   * Quickly find a host regardless of a cluster
 
 To use click on the Search Tab and start typing in the search field. Start typing a search term. Once you stop typing a list of results will appear. Results will contain
@@ -272,10 +271,10 @@ To use click on the Search Tab and start typing in the search field. Start typin
 
 Click on any of the links and a new window will open that will take you directly to the result. You can keep clicking on the results and for each result a new window will open.
 
-== Authorization System
+=== Authorization System
 wiki:ganglia-web-2/AuthSystem
 
-== Using Graphite as the graphing engine
+=== Using Graphite as the graphing engine
 
 New in Gweb 2.0 is the ability to generate graphs using link:http://graphite.wikidot.com[Graphite] as the graphing engine as opposed to RRDtool.
 
@@ -306,13 +305,13 @@ The directory structure of your RRD files will be symlinked to `$conf['graphite_
 
 WARNING: Certain reports (such as CPU Report) currently does not work correctly as the JSON representation does not support certain metric calculations
 
-== Other misc. features
+=== Other misc. features
 
-=== Export metric data in JSON/CSV
+==== Export metric data in JSON/CSV
 
-You will notice little CSV and JS icons next to graphs displayed. Clicking on these will export graph values for the displayed time period in a CSV (comma separated values) or JSON format. If there are multiple metrics used to create graphs like in e.g. CPU report all metrics will be exported. 
+You will notice little CSV and JS icons next to graphs displayed. Clicking on these will export graph values for the displayed time period in a CSV (comma separated values) or JSON format. If there are multiple metrics used to create graphs like in e.g. CPU report all metrics will be exported.
 
-=== Metric groups initially collapsed
+==== Metric groups initially collapsed
 
 By default when you click on a host view all of the metric groups are expanded. You can change that so that only metric graph titles are showing and you have to click on the metric group to expand the view. To default to metric groups initially collapsed add following setting in conf.php
 
@@ -321,12 +320,12 @@ $conf['metric_groups_initially_collapsed'] = true;
 ----
 
 
-=== Filter hosts in cluster view
+==== Filter hosts in cluster view
 
 If you'd like to display only certain hosts in the cluster view you can filter them out using the text box that is located next to the Show Node drop down. Filter accepts regular expressions ie. you can show any host that has web in it's name by putting
 
 ----
-web 
+web
 ----
 
 or to filter out webservers web10-web17 you could type
@@ -342,7 +341,7 @@ or show me web03 and web04 and all mysql servers
 ----
 
 
-=== Max graphs to show in cluster view
+==== Max graphs to show in cluster view
 
 This feature has existed before but has been enhanced. This feature is intended to speed up cluster view rendering when you have lots of hosts in a cluster ie. hundreds or thousands. This will result in large load times as all images are rendered and downloaded. Instead you can opt to show only first X graphs. Rest of the graphs will not be loaded and will be replaced with a placeholder showing current metric value. You can do that on the fly by selecting from the drop down menu. You can also set a default by setting it in conf.php ie.
 
@@ -350,7 +349,7 @@ This feature has existed before but has been enhanced. This feature is intended 
 $conf['max_graphs'] = 100;
 ----
 
-== RRDtool Slope Mode
+==== RRDtool Slope Mode
 
 You can now enable slope mode for your RRDtool graphs. This option is disabled by default. Slope mode is defined in RRDtool documentation as http://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html
 
@@ -362,3 +361,4 @@ Here is an example of two different presentations. First one is standard and the
 [[Image(slope_mode.png)]]
 
 
+From Trac wiki version 43.
