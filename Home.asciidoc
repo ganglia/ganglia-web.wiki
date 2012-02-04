@@ -145,7 +145,8 @@ link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.j
 }
 ----
 
-image:network_report.png[Example network report]
+.Example network report graph
+image::network_report.png[Example network report]
 
 ===== CPU Report
 This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.json[CPU report] is set up for use with Graphite.  Note that it would be possible to also define a `series` key here, and the report would work with `rrdtool` as well.
@@ -171,7 +172,8 @@ If you are using the graphite integration features in GWeb2, you may add additio
 
 Aggregate graphs allow you to overlay same metric
 
-[[Image(aggregate_stack.png)]]
+.Example aggregate stacked graph
+image::aggregate_stack.png[Example aggregate stack graph]
 
 
 === Views
@@ -357,8 +359,11 @@ RRDtool graphs are composed of stair case curves by default. This is in line wit
 
 Here is an example of two different presentations. First one is standard and the second is one with slope mode turned on
 
-[[Image(no_slope_mode.png)]]
-[[Image(slope_mode.png)]]
+.Graph with slope mode off
+image::no_slope_mode.png[Graph without slope mode]
+
+.Graph with slope mode on
+image::slope_mode.png[Graph using slope mode]
 
 
 From Trac wiki version 43.
