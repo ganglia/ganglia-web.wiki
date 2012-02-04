@@ -99,6 +99,7 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 |=====================
 
 `series` member hashes should contain the following:
+
 .`series` values
 [options="header"]
 |======================
