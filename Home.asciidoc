@@ -146,7 +146,7 @@ link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.j
 ----
 
 .Example network report graph
-image::wiki/network_report.png[Example network report]
+image::network_report.png[Example network report]
 
 ===== CPU Report
 This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.json[CPU report] is set up for use with Graphite.  Note that it would be possible to also define a `series` key here, and the report would work with `rrdtool` as well.
