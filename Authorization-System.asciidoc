@@ -2,9 +2,10 @@ Ganglia contains a simple authorization system to selectively allow or deny user
 
 == Configuration
 The authorization system has three modes of operation.
- 1. `$conf['auth_system'] = 'readonly';` : Anyone is allowed to view any resource.  No-one can edit anything.  This is the default setting.
- 1. `$conf['auth_system'] = 'disabled';` : Anyone is allowed to view or edit any resource.
- 1. `$conf['auth_system'] = 'enabled';` : Anyone may view public clusters without login.  Authenticated users may gain elevated privileges.
+
+  1. `$conf['auth_system'] = 'readonly';` : Anyone is allowed to view any resource.  No-one can edit anything.  This is the default setting.
+  1. `$conf['auth_system'] = 'disabled';` : Anyone is allowed to view or edit any resource.
+  1. `$conf['auth_system'] = 'enabled';` : Anyone may view public clusters without login.  Authenticated users may gain elevated privileges.
 
 If you wish to enable or disable authorization, please add your change to your `conf.php` file.
 
@@ -14,6 +15,7 @@ You may change this secret value at any time.  Users who have already logged in 
 
 == Enabling Authentication
 Enabling authentication requires two steps:
+
  1. Configure your web server to require authentication when accessing `gweb/login.php`, and to provide the `$_SERVER['REMOTE_USER']` variable to `gweb/login.php`.  (This variable is not needed on any other gweb page.)
  1. Configure your web server to provide `$_SERVER['ganglia_secret']`.  This is a secret value used for hashing authenticated user names.
 
