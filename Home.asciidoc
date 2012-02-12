@@ -272,7 +272,7 @@ To use click on the Search Tab and start typing in the search field. Start typin
 Click on any of the links and a new window will open that will take you directly to the result. You can keep clicking on the results and for each result a new window will open.
 
 == Authorization System
-wiki:ganglia-web-2/AuthSystem
+[[Authorization System]]
 
 == Using Graphite as the graphing engine
 
