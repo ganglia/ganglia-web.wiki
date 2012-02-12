@@ -84,7 +84,7 @@ You can zoom to arbitrary time on the graph by clicking on any of the graphs in 
 
 === Defining Custom Graphs Via JSON
 
-Ganglia has supported the definition of custom graphs via PHP files for some time.  Gweb2 continues to support PHP-based graphs, and adds support for JSON-based graphs as well.  Defining graphs in JSON is much simpler (you don't need to know any `rrdtool` syntax) and will probably suit most cases.  If you need more flexibility than in possible given the syntax supported by the JSON format, then defining a graph in PHP is still an option.   In order migrate your PHP-based graphs to Gweb2, you will need to [wiki:PhpGraphToGweb2 make a few changes] to your graphs as you copy them to the new install.
+Ganglia has supported the definition of custom graphs via PHP files for some time.  Gweb2 continues to support PHP-based graphs, and adds support for JSON-based graphs as well.  Defining graphs in JSON is much simpler (you don't need to know any `rrdtool` syntax) and will probably suit most cases.  If you need more flexibility than in possible given the syntax supported by the JSON format, then defining a graph in PHP is still an option.   In order migrate your PHP-based graphs to Gweb2, you will need to [[make a few changes|Migrating PHP Graphs to Gweb 2]] to your graphs as you copy them to the new install.
 
 If a given report is defined in both PHP and JSON, the PHP file takes precedence.
 
