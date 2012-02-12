@@ -46,7 +46,7 @@ make install
 
 To install it manually execute following
 
-----
+```bash
 APACHE_USER="apache"
 DEST_DIR="/var/www/ganglia2"
 sed -e "s|@varstatedir@|/var/lib|" conf_default.php.in > conf_default.php
@@ -54,25 +54,23 @@ install -o $APACHE_USER -d /var/lib/ganglia/dwoo
 install -o $APACHE_USER -d /var/lib/ganglia/conf
 chown -R $APACHE_USER $DEST_DIR/conf
 rsync -a $DEST_DIR/conf/ /var/lib/ganglia/conf/
-----
+```
 
-You should now be able to access Ganglia in your browser by going to e.g.
-
-http://server/ganglia2/
+You should now be able to access Ganglia in your browser by going to e.g. http://server/ganglia2/
 
 == Configuration
 
 All of Ganglia configuration options can be found in `conf_default.php`. If you want to override them you will need to create a `conf.php` file. This way even if you upgrade Gweb 2.0 you will retain your customizations. For example I use the following override file
 
-----
- <?php
+```php
+<?php
     $conf['default_metric'] = "cpu_report";
     $conf['graphreport_stats'] = false;
     $conf['rrdtool'] = "env RRD_DEFAULT_FONT='DejaVuSansMono-Roman' /usr/bin/rrdtool";
     $conf['rrdcached_socket'] = "/var/run/rrdcached/rrdcached.sock";
     $conf['auth_system'] = "disabled";
 ?>
-----
+```
 
 WARNING: If you end up changing `$conf['gmetad_root']` variable please check any other variables that depend on it like `$conf['conf_dir']` and `$conf['views_dir']`.
 
@@ -114,7 +112,7 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 
 There are certain such as number of nodes (servers) in a cluster that will show only in meta and cluster contexts. You can define those metrics by adding a contexts array to the JSON definition for an item. You can also override the DS (datasource name) to be something other than the default "sum".
 
-----
+```json
 {
   "metric": "cpu_num",
   "color": "00FF00",
@@ -124,7 +122,7 @@ There are certain such as number of nodes (servers) in a cluster that will show 
   "ds": "num",
   "contexts": [ "cluster", "meta" ]
 }
-----
+```
 
 ==== Examples
 The https://github.com/ganglia/ganglia-web/blob/master/graph.d/[graph.d] directory contains many examples.
@@ -132,7 +130,7 @@ The https://github.com/ganglia/ganglia-web/blob/master/graph.d/[graph.d] directo
 ===== Network Report
 link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.json[network report.json] is a good basic example of a simple 2-line graph.
 
-----
+```json
 {
   "report_name" : "network_report",
   "report_type" : "standard",
@@ -143,21 +141,22 @@ link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.j
     { "metric": "bytes_out", "color": "5555cc", "label": "Out", "line_width": "2", "type": "line" }
   ]
 }
-----
+```
 
 .Example network report graph
 [[network_report.png|alt=Sample Network Report Graph]]
 
 ===== CPU Report
 This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.json[CPU report] is set up for use with Graphite.  Note that it would be possible to also define a `series` key here, and the report would work with `rrdtool` as well.
-----
+
+```json
 {
   "report_name" : "cpu_report",
   "report_type" : "template",
   "title" : "CPU",
   "graphite"  : "target=alias(HOST_CLUSTER.cpu_user.sum,'User')&target=alias(HOST_CLUSTER.cpu_nice.sum%2C'Nice')&target=alias(HOST_CLUSTER.cpu_system.sum,'System')&target=alias(HOST_CLUSTER.cpu_wio.sum,'Wait')&target=alias(HOST_CLUSTER.cpu_idle.sum%2C'Idle')&areaMode=stacked&max=100&colorList=3333bb,ffea00,dd0000,ff8a60,e2e2f2"
 }
-----
+```
 
 ==== See Also
 
@@ -198,9 +197,9 @@ Above or below each metric or composite graph is a plus sign. Click on it. A win
 
 Views are stored as JSON files in the conf_dir. Default for the conf_dir is in /var/lib/ganglia/conf. You can change that by specifying an alternate directory in conf.php ie.
 
-----
+```php
 $conf['conf_dir'] = "/var/www/html/conf";
-----
+```
 
 You can create or edit existing files. Name for a view needs to start with view_ and end with .json e.g. view_1.json or view_jira_servers.json. It needs to be unique. This is an example definition of a view which will result with a view with 3 different graphs.
 
@@ -227,7 +226,7 @@ If you add `aggregate_graph` item you need to specify a host_regex_hash that con
 
 ==== Example
 
-----
+```json
  {
  "view_name":"jira",
  "items":[
@@ -247,7 +246,7 @@ If you add `aggregate_graph` item you need to specify a host_regex_hash that con
  ],
  "view_type":"standard"
  }
-----
+```
 
 === Automatic Rotation
 
@@ -293,16 +292,16 @@ If you are using version 0.9.8 of Graphite, you might also want to apply the fol
 
 To switch over to use Graphite for graph generation, you just need to add the following to `conf.php`:
 
-----
+```php
 $conf['graph_engine'] = "graphite";
-----
+```
 
 You may or may not need to adjust the following configuration options in `conf.php` depending on your Graphite setup (these options should also be found in `conf_default.php`):
 
-----
+```php
 $conf['graphite_url_base'] = "http://127.0.0.1/render";
 $conf['graphite_rrd_dir'] = "/opt/graphite/storage/rrd";
-----
+```
 
 The directory structure of your RRD files will be symlinked to `$conf['graphite_rrd_dir']` with some minor changes (such as replacing space with "_").  The actual RRD files will not be duplicated.
 
@@ -318,39 +317,27 @@ You will notice little CSV and JS icons next to graphs displayed. Clicking on th
 
 By default when you click on a host view all of the metric groups are expanded. You can change that so that only metric graph titles are showing and you have to click on the metric group to expand the view. To default to metric groups initially collapsed add following setting in conf.php
 
-----
+```php
 $conf['metric_groups_initially_collapsed'] = true;
-----
+```
 
 
 ==== Filter hosts in cluster view
 
-If you'd like to display only certain hosts in the cluster view you can filter them out using the text box that is located next to the Show Node drop down. Filter accepts regular expressions ie. you can show any host that has web in it's name by putting
+If you'd like to display only certain hosts in the cluster view you can filter them out using the text box that is located next to the Show Node drop down. Filter accepts regular expressions ie. you can show any host that has web in it's name by putting `web`
 
-----
-web
-----
+or to filter out webservers web10-web17 you could type `web1[0-7]`
 
-or to filter out webservers web10-web17 you could type
-
-----
-web1[0-7]
-----
-
-or show me web03 and web04 and all mysql servers
-
-----
-(web-0[3,4]|mysql)
-----
+or show me web03 and web04 and all mysql servers `(web-0[3,4]|mysql)`
 
 
 ==== Max graphs to show in cluster view
 
 This feature has existed before but has been enhanced. This feature is intended to speed up cluster view rendering when you have lots of hosts in a cluster ie. hundreds or thousands. This will result in large load times as all images are rendered and downloaded. Instead you can opt to show only first X graphs. Rest of the graphs will not be loaded and will be replaced with a placeholder showing current metric value. You can do that on the fly by selecting from the drop down menu. You can also set a default by setting it in conf.php ie.
 
-----
+```php
 $conf['max_graphs'] = 100;
-----
+```
 
 ==== RRDtool Slope Mode
 
