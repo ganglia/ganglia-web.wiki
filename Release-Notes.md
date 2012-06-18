@@ -1,5 +1,12 @@
 # Release notes
 
+## Version 3.5.0 - Released 2012-06-18
+
+   * Enable zoom to a selection in Inspect Graph
+   * Add Jump to Metric group drop down [[https://github.com/ganglia/ganglia-web/pull/99]]
+   * Add Timeshift functionality to graphs
+   * Other misc fixes and improvements
+
 ## Version 3.4.2 - Released 2012-05-08
 
    * Improvements to the live dashboard
