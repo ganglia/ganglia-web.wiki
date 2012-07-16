@@ -1,5 +1,15 @@
 # Release notes
 
+## Version 3.5.2 - Released 2012-07-16
+
+   * Fix for stacked graphs not showing after upgrading to 3.5.1
+   * Inspect graph now uses AJAX calls to retrieve data which should help in situations where users use Basic authentication
+
+## Version 3.5.1 - Released 2012-07-13
+
+   * Security advisory
+   * Support for same hostname being in multiple clusters
+
 ## Version 3.5.0 - Released 2012-06-18
 
    * Enable zoom to a selection in Inspect Graph
