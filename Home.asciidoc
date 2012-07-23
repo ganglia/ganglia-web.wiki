@@ -6,7 +6,7 @@ You can see these features in action right now at http://fjrkr5ab.joyent.us/gang
 
 == Requirements
 
-You will need PHP JSON extension. It is included in PHP 5.2 and later. If you are on 5.1 use `pecl` to install e.g.
+It is recommended that you install the PHP JSON extension. It isn't *required*, but it provides better performance than the Net_JSON PEAR extension. The extension is included in PHP 5.2 and later; if you are on 5.1 use `pecl` to install e.g.
 
 ```
 pecl install json
