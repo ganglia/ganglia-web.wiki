@@ -89,7 +89,10 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 [options="header"]
 |=====================
 |Key|Expected Value
+|report_name|Textual name of this report, used to identify the report to the engine. This should be the filename without the '.json' extension.
 |report_type|`standard` or `template`.  Use `template` when you are using Graphite rendering, and want GWeb to replace `HOST_CLUSTER` in your Graphite config string with the actual name of the host the graph is for.  This value is ignored when rendering with `rrdtool`.
+|graphite|Ampersand separated list of arguments to be passed to Graphite targets.
+|percent|Usually omitted. When specified with a value of '1', the graph is formed with all values being represented as a percentage of the aggregate total of all metrics.
 |title|Used to label the top of the graph.
 |vertical_label|Label for the y-axis.
 |series|An array of hashes, describing which metrics should be part of the graph.
