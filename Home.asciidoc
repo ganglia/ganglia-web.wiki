@@ -95,7 +95,9 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 |percent|Usually omitted. When specified with a value of '1', the graph is formed with all values being represented as a percentage of the aggregate total of all metrics.
 |title|Used to label the top of the graph.
 |vertical_label|Label for the y-axis.
+|scale|Scaling factor. All values are multiplied by this number before being graphed or displayed in the legend. (Normally omitted, which is equivalent to specifying "1")
 |series|An array of hashes, describing which metrics should be part of the graph.
+|show_total|If defined and set to '1', this adds an aggregate total for all of the displayed metrics to the graph legend.
 |=====================
 
 .`series` member hashes should contain the following values
