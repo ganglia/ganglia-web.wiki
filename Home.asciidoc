@@ -107,8 +107,9 @@ If a given report is defined in both PHP and JSON, the PHP file takes precedence
 |metric|The name of the metric to graph.  Corresponds to an rrd file.
 |color|A hex value to color the line/area for this metric.
 |label|Label text for use in the graph's legend.
-|type|`line` or `stack`.  `stack` is an rrdtool term for area.  The area under the line will be filled.
-|line_width|'1', '2', or '3'.  Only relevant for `type`==`line`.
+|type|`line`, `stack`, `area` or `percentile`. Difference between stack and area are that if you specify something as a stack is that all stacked values will be stacked on top of each other whereas area types will not be stacked on top of each other. Percentile is a vertical line that displays percentile value for particular metric. Valid values are 0-100.
+|line_width|'1', '2', or '3'.  Only relevant for `type`==`line` or `type`==`percentile`.
+|percentile|You need specify percentile value for the percentile line e.g. 75, 95 etc.
 |========================
 
 === Show metric only in certain contexts
@@ -227,6 +228,22 @@ You can create or edit existing files. Name for a view needs to start with view_
 |======================
 
 If you add `aggregate_graph` item you need to specify a host_regex_hash that contains list of of regex elements. Please check the example for guidance on how to do it.
+
+You can also embed composite graph/reports as described in the JSON definition above. The only difference is that you are required to add a unique key called item_id to identify the graph e.g.
+
+```json
+{
+   "item_id": "abcde",
+   "report_name" : "load_all_report",
+   "report_type" : "standard",
+   "title" : "Load All Report",
+   "vertical_label" : "load",
+   "series" : [
+      { "hostname": "localhost", "clustername": "unspecified", "metric": "load_one", "color": "9933bb", "label": "95th percentile", "percentile": 95, "line_width": "2", "type": "percentile" },
+      { "hostname": "localhost", "clustername": "unspecified", "metric": "load_one", "color": "3333bb", "label": "Load 1", "line_width": "2", "type": "line" },
+   ]
+  }
+```
 
 === Example
 
