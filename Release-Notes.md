@@ -2,7 +2,7 @@
 
 ## Version 3.5.6 - Released 2013-02-14
 
-   * Number of fixes to address XSS (Cross Side Scripting) issues
+   * Number of fixes to address XSS (Cross Site Scripting) issues
    * Enhancement to the host view if use option "metric_groups_initially_collapsed". Clicking on metric groups dynamically loads images instead of reloading the page
    * Fixed mobile view
    * Incorporate legend in the selection when doing Inspect graph
