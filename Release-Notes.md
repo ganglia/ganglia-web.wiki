@@ -1,5 +1,9 @@
 # Release notes
 
+## Version 3.5.7 - Released 2013-02-18
+
+   * Required Jquery files were missing from 3.5.6 release. Included in this one
+
 ## Version 3.5.6 - Released 2013-02-14
 
    * Number of fixes to address XSS (Cross Site Scripting) issues
