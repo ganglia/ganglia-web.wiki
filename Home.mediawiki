@@ -75,74 +75,86 @@ Ganglia has supported the definition of custom graphs via PHP files for some tim
 
 If a given report is defined in both PHP and JSON, the PHP file takes precedence.
 
-.JSON options
-[options="header"]
-|=====================
-|Key|Expected Value
-|report_name|Textual name of this report, used to identify the report to the engine. This should be the filename without the '.json' extension.
-|report_type|`standard` or `template`.  Use `template` when you are using Graphite rendering, and want GWeb to replace `HOST_CLUSTER` in your Graphite config string with the actual name of the host the graph is for.  This value is ignored when rendering with `rrdtool`.
-|graphite|Ampersand separated list of arguments to be passed to Graphite targets.
-|percent|Usually omitted. When specified with a value of '1', the graph is formed with all values being represented as a percentage of the aggregate total of all metrics.
-|title|Used to label the top of the graph.
-|vertical_label|Label for the y-axis.
-|scale|Scaling factor. All values are multiplied by this number before being graphed or displayed in the legend. (Normally omitted, which is equivalent to specifying "1")
-|series|An array of hashes, describing which metrics should be part of the graph.
-|show_total|If defined and set to '1', this adds an aggregate total for all of the displayed metrics to the graph legend.
-|=====================
+===JSON options===
+{|
+!Key!!Expected Value
+|-
+|report_name||Textual name of this report, used to identify the report to the engine. This should be the filename without the '.json' extension.
+|-
+|report_type||`standard` or `template`.  Use `template` when you are using Graphite rendering, and want GWeb to replace `HOST_CLUSTER` in your Graphite config string with the actual name of the host the graph is for.  This value is ignored when rendering with `rrdtool`.
+|-
+|graphite||Ampersand separated list of arguments to be passed to Graphite targets.
+|-
+|percent || Usually omitted. When specified with a value of '1', the graph is formed with all values being represented as a percentage of the aggregate total of all metrics.
+|-
+|title || Used to label the top of the graph.
+|-
+|vertical_label || Label for the y-axis.
+|-
+|scale || Scaling factor. All values are multiplied by this number before being graphed or displayed in the legend. (Normally omitted, which is equivalent to specifying "1")
+|-
+|series || An array of hashes, describing which metrics should be part of the graph.
+|-
+|show_total || If defined and set to '1', this adds an aggregate total for all of the displayed metrics to the graph legend.
+|}
 
-.`series` member hashes should contain the following values
-[options="header"]
-|======================
-|Key|Expected Value
-|metric|The name of the metric to graph.  Corresponds to an rrd file.
-|color|A hex value to color the line/area for this metric.
-|label|Label text for use in the graph's legend.
-|type|`line`, `stack`, `area` or `percentile`. Difference between stack and area are that if you specify something as a stack is that all stacked values will be stacked on top of each other whereas area types will not be stacked on top of each other. Percentile is a vertical line that displays percentile value for particular metric. Valid values are 0-100.
-|line_width|'1', '2', or '3'.  Only relevant for `type`==`line` or `type`==`percentile`.
-|percentile|You need specify percentile value for the percentile line e.g. 75, 95 etc.
-|========================
+`series` member hashes should contain the following values
+{|
+!Key!!Expected Value
+|-
+|metric ||The name of the metric to graph.  Corresponds to an rrd file.
+|-
+|color ||A hex value to color the line/area for this metric.
+|-
+|label ||Label text for use in the graph's legend.
+|-
+|type || `line`, `stack`, `area` or `percentile`. Difference between stack and area are that if you specify something as a stack is that all stacked values will be stacked on top of each other whereas area types will not be stacked on top of each other. Percentile is a vertical line that displays percentile value for particular metric. Valid values are 0-100.
+|-
+|line_width || '1', '2', or '3'.  Only relevant for `type`==`line` or `type`==`percentile`.
+|-
+|percentile || You need specify percentile value for the percentile line e.g. 75, 95 etc.
+|}
 
-=== Show metric only in certain contexts ==
+=== Show metric only in certain contexts ===
 
 There are certain such as number of nodes (servers) in a cluster that will show only in meta and cluster contexts. You can define those metrics by adding a contexts array to the JSON definition for an item. You can also override the DS (datasource name) to be something other than the default "sum".
 
-  json
-  {
-    "metric": "cpu_num",
-    "color": "00FF00",
-    "label": "Nodes",
-    "line_width": "2",
-    "type": "line",
-    "ds": "num",
-    "contexts": [ "cluster", "meta" ]
-  }
-```
+ json
+ {
+   "metric": "cpu_num",
+   "color": "00FF00",
+   "label": "Nodes",
+   "line_width": "2",
+   "type": "line",
+   "ds": "num",
+   "contexts": [ "cluster", "meta" ]
+ }
 
-== Graphite Integration
+== Graphite Integration ==
 
 If you are using the graphite integration features in GWeb2, you may add additional syntax to a JSON graph file to configure your graph for Graphite rendering.  See link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/apache_response_report.json[apache_response_report.json] for an example.
 
-=== Examples
+=== Examples ===
 The https://github.com/ganglia/ganglia-web/blob/master/graph.d/[graph.d] directory contains many examples.
 
-==== Network Report
+==== Network Report ====
 link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/network_report.json[network report.json] is a good basic example of a simple 2-line graph.
 
-```json
-{
-  "report_name" : "network_report",
-  "report_type" : "standard",
-  "title" : "Network",
-  "vertical_label" : "Bytes/sec",
-  "series" : [
-    { "metric": "bytes_in", "color": "33cc33", "label": "In", "line_width": "2", "type": "line" },
-    { "metric": "bytes_out", "color": "5555cc", "label": "Out", "line_width": "2", "type": "line" }
-  ]
-}
+json
+ {
+   "report_name" : "network_report",
+   "report_type" : "standard",
+   "title" : "Network",
+   "vertical_label" : "Bytes/sec",
+   "series" : [
+     { "metric": "bytes_in", "color": "33cc33", "label": "In", "line_width": "2", "type": "line" },
+     { "metric": "bytes_out", "color": "5555cc", "label": "Out", "line_width": "2", "type": "line" }
+   ]
+ }
 
 
-Example network report graph
-[[network_report.png|alt=Sample Network Report Graph]]
+Example network report graph:
+<ul>[[network_report.png|alt=Sample Network Report Graph]]</ul>
 
 ==== CPU Report ====
 This link:https://github.com/ganglia/ganglia-web/blob/master/graph.d/cpu_report.json[CPU report] is set up for use with Graphite.  Note that it would be possible to also define a `series` key here, and the report would work with `rrdtool` as well.
@@ -196,24 +208,29 @@ Views are stored as JSON files in the conf_dir. Default for the conf_dir is in /
 
 You can create or edit existing files. Name for a view needs to start with view_ and end with .json e.g. view_1.json or view_jira_servers.json. It needs to be unique. This is an example definition of a view which will result with a view with 3 different graphs.
 
-.View configuration file
-[options="header"]
-|======================
-|Key|Expected Value
-|view_name|Name of the view
-|view_type|Standard or Regex. Regex view allows you to specify regex to match hosts
-|items|An array of hashes, describing which metrics should be part of the view.
-|======================
+==== View configuration file ====
+{|
+!Key!!Expected Value
+|-
+|view_name ||Name of the view
+|-
+|view_type ||Standard or Regex. Regex view allows you to specify regex to match hosts
+|-
+|items ||An array of hashes, describing which metrics should be part of the view.
+|}
 
-.`items` member hashes should contain the following values
-[options="header"]
-|======================
-|Key|Expected Value
-|hostname|Hostname of the host for which we want metric/graph displayed
-|metric|Name of the metric e.g. load_one.
-|graph|Graph Name e.g. cpu_report, load_report. You can use only metric or graph keys but not both
-|aggregate_graph|If this value exists and is set to true item defines an aggregate graph. This item needs a hash of regular expressions and a description
-|======================
+`items` member hashes should contain the following values 
+{|
+!Key !!Expected Value
+|-
+|hostname ||Hostname of the host for which we want metric/graph displayed
+|-
+|metric ||Name of the metric e.g. load_one.
+|-
+|graph ||Graph Name e.g. cpu_report, load_report. You can use only metric or graph keys but not both
+|-
+|aggregate_graph ||If this value exists and is set to true item defines an aggregate graph. This item needs a hash of regular expressions and a description
+|}
 
 If you add `aggregate_graph` item you need to specify a host_regex_hash that contains list of of regex elements. Please check the example for guidance on how to do it.
 
