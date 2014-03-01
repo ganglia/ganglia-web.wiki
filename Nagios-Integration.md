@@ -1,6 +1,6 @@
 # Ganglia Nagios Integration
 
-NOTE: Please see the monitor-core wiki page on [https://github.com/ganglia/monitor-core/wiki/Integrating-Ganglia-with-Nagios Integrating Ganglia with Nagios] for an overview of different approaches to letting the two pieces of software communicate.  This page is specifically about using the ganglia-web Nagios integration.
+NOTE: Please see the monitor-core wiki page on [Integrating Ganglia with Nagios](https://github.com/ganglia/monitor-core/wiki/Integrating-Ganglia-with-Nagios) for an overview of different approaches to letting the two pieces of software communicate.  This page is specifically about using the ganglia-web Nagios integration.
 
 Ganglia Nagios integration is a new feature that is included with Ganglia Web 2.2.0+. It is based on following implementation
 
