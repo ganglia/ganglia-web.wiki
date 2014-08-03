@@ -1,5 +1,11 @@
 # Release notes
 
+## Version 3.6.2 - Released 2014-08-03
+
+   * Performance improvements including https://github.com/ganglia/ganglia-web/pull/240, https://github.com/ganglia/ganglia-web/commit/6df16c88131a828ce6b9855eca7fbfcc5146a2ae
+   * New clearer heatmaps https://github.com/ganglia/ganglia-web/pull/235
+   * Other minor improvements and fixes
+
 ## Version 3.5.7 - Released 2013-02-18
 
    * Required Jquery files were missing from 3.5.6 release. Included in this one
