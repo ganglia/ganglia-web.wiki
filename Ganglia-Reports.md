@@ -1,9 +1,6 @@
 As you may know Ganglia supports sending of string metrics. For example each gmond will report OS name and kernel number. You can also send arbitrary strings using gmetric e.g.
 
-```
-gmetric -d 60 -n "config_digest" -t string -v "d41d8cd98f00b204e9800998ecf8427e"
-
-```
+```gmetric -d 60 -n "config_digest" -t string -v "d41d8cd98f00b204e9800998ecf8427e"```
 
 will create a string metric called config_digest. One use is to use it alerting for example Nagios integration has support for check value is same on a set of hosts
 
