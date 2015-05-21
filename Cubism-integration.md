@@ -1,5 +1,7 @@
 Cubism is a time series visualization library 
-[http://square.github.io/cubism/](http://square.github.io/cubism/). It is basically a heat map of time series data. This feature was introduced in Ganglia Web version 3.7.0. To use it click on the Cubism tab. You will need to supply following
+[http://square.github.io/cubism/](http://square.github.io/cubism/). It is basically a heat map of time series data. 
+
+Cubism integration was introduced in Ganglia Web version 3.7.0. It allows you to create adhoc Cubism dashboards. To use it click on the Cubism tab in the UI. You will need to supply following
 
 * Host Regular expression - specify a regular expression that will match hosts you want e.g. web[0-4] matches hosts that start with web0, web1, web2, web3 and web4
 * Metric Regular expression - specify a regular expression that will match only metrics you want
