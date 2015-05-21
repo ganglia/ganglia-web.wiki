@@ -1,5 +1,11 @@
 # Release notes
 
+## Version 3.7.0 - Released 2014-08-03
+
+   * Cubism integration [[https://github.com/ganglia/ganglia-web/wiki/Cubism-integration]]
+   * Add Reporting [[https://github.com/ganglia/ganglia-web/wiki/Ganglia-Reports]]
+   * Couple reported XSS issues have been corrected
+
 ## Version 3.6.2 - Released 2014-08-03
 
    * Performance improvements including https://github.com/ganglia/ganglia-web/pull/240, https://github.com/ganglia/ganglia-web/commit/6df16c88131a828ce6b9855eca7fbfcc5146a2ae
