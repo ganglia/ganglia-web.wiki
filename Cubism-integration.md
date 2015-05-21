@@ -3,7 +3,15 @@ Cubism is a time series visualization library
 
 * Host Regular expression - specify a regular expression that will match hosts you want e.g. web[0-4] matches hosts that start with web0, web1, web2, web3 and web4
 * Metric Regular expression - specify a regular expression that will match only metrics you want
-* Min and Max - these are minimum and maximum values for the time series you are trying to analyze. It may be trial and error. You may want to set it to absolute max value or if you don't care for e.g. spikes something a lot less than that.
+* Min and Max - these are minimum and maximum values for the time series you are trying to analyze. It may be trial and error. You may want to set it to absolute max value or if you don't care for e.g. spikes something a lot less than that. For example below I am using max TCP retransmission percentage of 2%. 
+
+![TCP retransmission rate using 2% percentage](cubism-tcp-retrans1.png)
+
+If I change it to 1% 
+
+![TCP retransmission rate using 1% percentage](cubism-tcp-retrans2.png)
+
+I can gauge that first and last servers are ones with potential issues.
 
 ## Configuration options
 
