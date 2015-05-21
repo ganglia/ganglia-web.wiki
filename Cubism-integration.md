@@ -7,11 +7,11 @@ Cubism is a time series visualization library
 
 ![TCP retransmission rate using 2% percentage](cubism-tcp-retrans2.png)
 
-Nothing too notable however if I change it to 1% 
+It appears last server may be behaving differently than all the other ones however if I change the max to 1% 
 
 ![TCP retransmission rate using 1% percentage](cubism-tcp-retrans1.png)
 
-It appears that first and last servers may be having issues.
+I can see that first server may also be problematic.
 
 ## Configuration options
 
