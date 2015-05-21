@@ -5,13 +5,13 @@ Cubism is a time series visualization library
 * Metric Regular expression - specify a regular expression that will match only metrics you want
 * Min and Max - these are minimum and maximum values for the time series you are trying to analyze. It may be trial and error. You may want to set it to absolute max value or if you don't care for e.g. spikes something a lot less than that. For example below I am using max TCP retransmission percentage of 2%. 
 
-![TCP retransmission rate using 2% percentage](cubism-tcp-retrans1.png)
+![TCP retransmission rate using 2% percentage](cubism-tcp-retrans2.png)
 
-If I change it to 1% 
+Nothing too notable however if I change it to 1% 
 
-![TCP retransmission rate using 1% percentage](cubism-tcp-retrans2.png)
+![TCP retransmission rate using 1% percentage](cubism-tcp-retrans1.png)
 
-I can gauge that first and last servers are ones with potential issues.
+It appears that first and last servers may be having issues.
 
 ## Configuration options
 
