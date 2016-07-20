@@ -25,7 +25,7 @@ Define the check command in Nagios. Threshold is the amount of time since last r
 
     define command {
       command_name  check_ganglia_heartbeat
-      command_line  /bin/sh /var/www/html/ganglia/nagios/check_heartbeat.sh host=$HOSTADDRESS$ threshold=$ARG1$
+      command_line  /bin/sh /var/www/html/ganglia/nagios/check_heartbeat.sh host=$HOSTNAME$ threshold=$ARG1$
     }
 
 Now for every host you want monitored change check_command to be
@@ -44,7 +44,7 @@ Nagios configuration consists of defining following command
 
     define command {
      command_name  check_ganglia_metric
-     command_line  /bin/sh /var/www/html/ganglia/nagios/check_ganglia_metric.sh host=$HOSTADDRESS$ metric_name=$ARG1$ operator=$ARG2$ critical_value=$ARG3$
+     command_line  /bin/sh /var/www/html/ganglia/nagios/check_ganglia_metric.sh host=$HOSTNAME$ metric_name=$ARG1$ operator=$ARG2$ critical_value=$ARG3$
     }
 
 Now you can use it in a service check. For instance say you want to be alerted if 1-minute load average goes over 5 you would add following directive
@@ -69,7 +69,7 @@ Then define a check command in Nagios
 
     define command {
        command_name  check_ganglia_multiple_metrics
-       command_line  /bin/sh /var/www/html/ganglia/nagios/check_multiple_metrics.sh host=$HOSTADDRESS$ checks='$ARG1$'
+       command_line  /bin/sh /var/www/html/ganglia/nagios/check_multiple_metrics.sh host=$HOSTNAME$ checks='$ARG1$'
     }
 
 Then add a list of checks that are delimited with :. Each check consists of
